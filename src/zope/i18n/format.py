@@ -93,8 +93,6 @@ class DateTimeFormat(object):
         # Generate the correct regular expression to parse the date and parse.
         regex = '^'
         info = buildDateTimeParseInfo(self.calendar, bin_pattern)
-        for elem in bin_pattern:
-            regex += info.get(elem, elem)
         regex += '$'
         try:
             results = re.match(regex, text).groups()

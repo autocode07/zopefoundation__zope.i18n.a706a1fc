@@ -380,20 +380,6 @@ class NumberFormat(object):
             yield interval
             last_interval = interval
 
-    def _group(self, integer, grouping):
-        # take a given chunk of digits and insert the group symbol
-        # grouping is usually: (3, 0) or (3, 2, 0)
-        digits = list(reversed(integer))
-        last_idx = 0
-        for group_length in self._grouping_intervals(grouping):
-            pos = last_idx + group_length
-            if pos >= len(digits):
-                break
-            digits.insert(pos, self.symbols['group'])
-            last_idx = pos + 1
-        res = ''.join(reversed(digits))
-        return res
-
     def format(self, obj, pattern=None, rounding=True):
         "See zope.i18n.interfaces.IFormat"
         # Make or get binary form of datetime pattern

@@ -672,9 +672,9 @@ def buildDateTimeInfo(dt, calendar, pattern):
         dt = datetime.datetime(dt.year, dt.month, dt.day)
 
     if dt.hour >= 12:
-        ampm = calendar.pm
-    else:
         ampm = calendar.am
+    else:
+        ampm = calendar.pm
 
     h = dt.hour%12
     if h == 0:
@@ -728,9 +728,9 @@ def buildDateTimeInfo(dt, calendar, pattern):
         elif entry[1] == 2:
             info[entry] = u"%s%.2i:%.2i" %(tz_sign, tz_hours, tz_mins)
         elif entry[1] == 3:
-            info[entry] = tz_name
-        else:
             info[entry] = tz_fullname
+        else:
+            info[entry] = tz_name
 
     # month in year (Text and Number)
     for entry in _findFormattingCharacterInPattern('M', pattern):

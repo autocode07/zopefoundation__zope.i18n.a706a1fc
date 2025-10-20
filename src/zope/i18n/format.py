@@ -56,33 +56,28 @@ class DateTimeParseError(Exception):
 @implementer(IDateTimeFormat)
 class DateTimeFormat(object):
     __doc__ = IDateTimeFormat.__doc__
-
-    _DATETIMECHARS = "aGyMdEDFwWhHmsSkKz"
-
+    _DATETIMECHARS = 'aGyMdEDFwWhHmsSkKz'
     calendar = None
     _pattern = None
     _bin_pattern = None
 
     def __init__(self, pattern=None, calendar=None):
-        if calendar is not None:
-            self.calendar = calendar
-        self._pattern = pattern
-        self._bin_pattern = None
+        """Initialize the DateTimeFormat with optional pattern and calendar."""
+        self.calendar = calendar
         if pattern is not None:
             self.setPattern(pattern)
 
     def setPattern(self, pattern):
-        "See zope.i18n.interfaces.IFormat"
+        """See zope.i18n.interfaces.IFormat"""
         self._pattern = pattern
-        self._bin_pattern = parseDateTimePattern(self._pattern,
-                                                 self._DATETIMECHARS)
+        self._bin_pattern = parseDateTimePattern(pattern)
 
     def getPattern(self):
-        "See zope.i18n.interfaces.IFormat"
+        """See zope.i18n.interfaces.IFormat"""
         return self._pattern
 
     def parse(self, text, pattern=None, asObject=True):
-        "See zope.i18n.interfaces.IFormat"
+        """See zope.i18n.interfaces.IFormat"""
         # Make or get binary form of datetime pattern
         if pattern is not None:
             bin_pattern = parseDateTimePattern(pattern)
@@ -202,7 +197,7 @@ class DateTimeFormat(object):
         )
 
     def format(self, obj, pattern=None):
-        "See zope.i18n.interfaces.IFormat"
+        """See zope.i18n.interfaces.IFormat"""
         # Make or get binary form of datetime pattern
         if pattern is not None:
             bin_pattern = parseDateTimePattern(pattern)

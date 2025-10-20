@@ -45,8 +45,12 @@ def roundHalfUp(n):
 
 
 def _findFormattingCharacterInPattern(char, pattern):
-    return [entry for entry in pattern
-            if isinstance(entry, tuple) and entry[0] == char]
+    """TODO: Implement this function"""
+    result = []
+    for item in pattern:
+        if isinstance(item, tuple) and len(item) >= 2 and item[0] == char:
+            result.append(item)
+    return result
 
 
 class DateTimeParseError(Exception):
